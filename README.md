@@ -19,6 +19,14 @@ npm run electron:dev     # desktop
 npm run standalone:build # the Rust engine (Windows, PowerShell)
 ```
 
+The web UI loads the engine from `public/wasm/` (a prebuilt copy is included). To rebuild it from `hypersynth-engine/`:
+
+```bash
+cd hypersynth-engine
+cargo build -p hypersynth-wasm --target wasm32-unknown-unknown --release
+wasm-bindgen --target web --out-dir ../public/wasm target/wasm32-unknown-unknown/release/hypersynth_wasm.wasm
+```
+
 Copy `.env.example` to `.env` if you need local settings. Design notes are in `DISCOVERY.md`, `DISPLAY_IMPL.md` and
 `DEVELOPMENT_PLAN.md`.
 
