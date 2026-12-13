@@ -435,7 +435,7 @@ export async function initAudio(): Promise<void> {
 
   // Hide the import from Turbopack so the file is requested from /public at runtime.
   const loadModule = new Function("url", "return import(url)") as (url: string) => Promise<any>;
-  const wasmModule = await loadModule("/wasm/hypersynth_wasm.js");
+  const wasmModule = await loadModule(new URL(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/wasm/hypersynth_wasm.js`, window.location.href).href);
   await wasmModule.default();
 
   audioContext = new AudioContext({ sampleRate: currentAudioSettings.sampleRate });
